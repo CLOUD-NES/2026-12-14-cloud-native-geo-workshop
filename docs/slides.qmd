@@ -1,0 +1,121 @@
+---
+title: Creating and Publishing Cloud-Native Geospatial Data
+format:
+  revealjs:
+    theme: white
+    slide-number: true
+    chalkboard:
+      buttons: false
+    preview-links: auto
+    footer: '**[CLOUD-NES](https://cloudnes.org)** Workshop @ [Netherlands eScience Center](https://esciencecenter.nl)'
+    transition: slide
+    css: styles.css
+    title-slide-attributes:
+      data-background-image: 'fig/front-cover.jpg' # Image by [ChatGPT](https://chatgpt.com/s/m_6b1d5bb1fc388191af5da6f75a0e4625)
+      data-background-position: center
+      data-background-size: cover
+      data-background-opacity: 20%
+author:
+  - name: Francesco Nattino
+    email: f.nattino@esciencecenter.nl
+    affiliations: '[Netherlands eScience Center](https://esciencecenter.nl/)'
+    orcid: 0000-0003-3286-0139
+  - name: Serkan Girgin
+    email: s.girgin@utwente.nl
+    affiliations: '[University of Twente](https://utwente.nl/en/itc/)'
+    orcid: 0000-0002-0156-185X
+date: 2026-12-14
+---
+
+## {.center .centered}
+
+**CLOUD-NES** aims to promote effective use of cloud-native tools and technologies for accessing and processing research data in the Natural and Engineering Sciences (NES).
+
+::: {.r-hstack style="gap: 2em;"}
+![](fig/ut-itc-logo.png){height=80}
+
+![](fig/escience-center-logo.png){height=80}
+
+![](fig/surf-logo.png){height=80}
+
+![](fig/knmi-logo.png){height=80}
+:::
+
+[**https://cloudnes.org**](https://cloudnes.org){preview-link="false"}
+
+::: {.footer style="max-width: 80%; left: 0; right: 0;"}
+The project "CLOUD-NES" with file number ICT.001.TDCC.016 of the research programme NWO Thematic Digital Competence Centers (TDCCs) 2023-2 is financed by the Dutch Research Council (NWO).
+:::
+
+## CLOUD-NES project
+
+- Provide a **cloud-native data processing platform** that enables self-exploration.
+- Conduct **reproducible and transparent benchmarking** of cloud-native formats and tools to generate reliable evidence on their strengths and limitations.
+- Develop **tailored training** for researchers, research support staff, and data providers on creating, publishing, and using cloud-native datasets.
+- Share expertise, **best practices, and lessons learned** with the broader community.
+
+## This workshop
+
+A **hands-on workshop** on how to *transform* geospatial data for the cloud, *test* data formats and layouts, and *benchmark* real-world remote access!
+
+We will try to answer:
+
+- How do I produce cloud-optimized datasets well?
+- How do I know they are actually better?
+
+## In practice
+
+- Use an object store to upload and access data.
+- Explore raster, tensor, and vector datasets in their original formats.
+- Convert them to cloud-optimized formats (COG, Zarr, GeoParquet) with different configurations.
+- Benchmark them against each other and the original formats across different access patterns.
+- Publish the converted datasets as a STAC catalog<span style="color:red">*</span>.
+
+## Agenda
+
+| Time  | Block                           |
+|-------|---------------------------------|
+| 09:30 | Welcome and icebreaker (15')    |
+| 09:45 | Working with object store (30') | 
+| 10:15 | Raster data & COGs (45')        | 
+| 11:00 | **Break** (15')                 | 
+| 11:15 | Raster data & COGs (75')        | 
+| 12:30 | **Lunch** (60')                 | 
+| 13:30 | Tensor data & Zarr (75')        |
+| 14:45 | **Break** (15')                 |
+| 15:00 | Vector data & Geoparquet (75')  |
+| 16:15 | STAC (30')                      |
+| 16:45 | Wrap-up (15')                   | 
+| 17:00 | **Drinks**                      |
+
+## {.center .centered}
+
+Collaborative Document
+
+[notes.cloudnes.org/training-2026-12-14](https://notes.cloudnes.org/training-2026-12-14){preview-link="false" style="font-size: 1.5em;"}
+
+![](fig/qr-code.png){height=200}
+
+## Infrastructure for today
+
+:::: {.columns .centered}
+
+::: {.column .centered width="49%"}
+![](fig/s3-logo.png){height=200}
+
+Object store
+:::
+
+::: {.column .centered width="49%"}
+![](fig/jupyter-logo.png){height=200}
+
+JupyterHub
+:::
+::::
+
+## Cloud-native
+
+- More than just "put it in a bucket".
+- Formats designed for local filesystems often perform poorly in the cloud.
+- Key difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.
+- But also cloud-optimized formats can perform poorly if not well configured!
