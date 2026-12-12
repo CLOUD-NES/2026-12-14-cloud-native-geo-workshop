@@ -1,0 +1,54 @@
+.reveal section.centered-title h2 {
+    text-align: center;
+}
+
+/* Row of columns filling the space below the title, content centered */
+.reveal .columns.centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 500px;
+}
+
+.reveal .centered {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.reveal .centered > * {
+    margin-bottom: 2em;
+}
+
+.reveal #title-slide .title {
+    font-size: 1.4em;
+}
+
+.reveal #title-slide .date {
+    font-size: 0.6em;
+    margin-top: 1.2em;
+}
+
+.reveal #title-slide .quarto-title-author {
+    font-size: 0.8em;
+    margin-top: 1.2em;
+}
+
+.reveal .slide ul,
+.reveal .slide ol,
+.reveal .slide p {
+    font-size: 0.75em;
+    margin-bottom: 1.0em;
+}
+
+.reveal .slide ul li {
+    margin-bottom: 1.0em !important;
+}
+
+.reveal .slide h2 {
+    font-size: 1.0em;
+    margin-bottom: 1.0em;
+}
+
+.reveal .slide table {
+    font-size: 0.6em;
+}

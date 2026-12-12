@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "slides.html#section",
+    "href": "slides.html#section",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "",
+    "text": "CLOUD-NES aims to promote effective use of cloud-native tools and technologies for accessing and processing research data in the Natural and Engineering Sciences (NES).\n\n\n\n\n\n\nhttps://cloudnes.org\n\nThe project “CLOUD-NES” with file number ICT.001.TDCC.016 of the research programme NWO Thematic Digital Competence Centers (TDCCs) 2023-2 is financed by the Dutch Research Council (NWO)."
+  },
+  {
+    "objectID": "slides.html#cloud-nes-project",
+    "href": "slides.html#cloud-nes-project",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "CLOUD-NES project",
+    "text": "CLOUD-NES project\n\nProvide a cloud-native data processing platform that enables self-exploration.\nConduct reproducible and transparent benchmarking of cloud-native formats and tools to generate reliable evidence on their strengths and limitations.\nDevelop tailored training for researchers, research support staff, and data providers on creating, publishing, and using cloud-native datasets.\nShare expertise, best practices, and lessons learned with the broader community."
+  },
+  {
+    "objectID": "slides.html#this-workshop",
+    "href": "slides.html#this-workshop",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "This workshop",
+    "text": "This workshop\nA hands-on workshop on how to transform geospatial data for the cloud, test data formats and layouts, and benchmark real-world remote access!\nWe will try to answer:\n\nHow do I produce cloud-optimized datasets well?\nHow do I know they are actually better?"
+  },
+  {
+    "objectID": "slides.html#in-practice",
+    "href": "slides.html#in-practice",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "In practice",
+    "text": "In practice\n\nUse an object store to upload and access data.\nExplore raster, tensor, and vector datasets in their original formats.\nConvert them to cloud-optimized formats (COG, Zarr, GeoParquet) with different configurations.\nBenchmark them against each other and the original formats across different access patterns.\nPublish the converted datasets as a STAC catalog*."
+  },
+  {
+    "objectID": "slides.html#agenda",
+    "href": "slides.html#agenda",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Agenda",
+    "text": "Agenda\n\n\n\nTime\nBlock\n\n\n\n\n09:30\nWelcome and icebreaker (15’)\n\n\n09:45\nWorking with object store (30’)\n\n\n10:15\nRaster data & COGs (45’)\n\n\n11:00\nBreak (15’)\n\n\n11:15\nRaster data & COGs (75’)\n\n\n12:30\nLunch (60’)\n\n\n13:30\nTensor data & Zarr (75’)\n\n\n14:45\nBreak (15’)\n\n\n15:00\nVector data & Geoparquet (75’)\n\n\n16:15\nSTAC (30’)\n\n\n16:45\nWrap-up (15’)\n\n\n17:00\nDrinks"
+  },
+  {
+    "objectID": "slides.html#section-1",
+    "href": "slides.html#section-1",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "",
+    "text": "Collaborative Document\nnotes.cloudnes.org/training-2026-12-14"
+  },
+  {
+    "objectID": "slides.html#infrastructure-for-today",
+    "href": "slides.html#infrastructure-for-today",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Infrastructure for today",
+    "text": "Infrastructure for today\n\n\n\nObject store\n\n\nJupyterHub"
+  },
+  {
+    "objectID": "slides.html#cloud-native",
+    "href": "slides.html#cloud-native",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Cloud-native",
+    "text": "Cloud-native\n\nMore than just “put it in a bucket”.\nFormats designed for local filesystems often perform poorly in the cloud.\nKey difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.\nBut also cloud-optimized formats can perform poorly if not well configured!"
+  }
+]
