@@ -52,3 +52,7 @@
 .reveal .slide table {
     font-size: 0.6em;
 }
+
+.reveal table.table-sm td {
+    font-size: 0.85em;
+}
