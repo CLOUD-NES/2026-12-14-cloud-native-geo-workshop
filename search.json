@@ -35,11 +35,25 @@
     "text": "Agenda\n\n\n\nTime\nBlock\n\n\n\n\n09:30\nWelcome and icebreaker (15’)\n\n\n09:45\nWorking with object store (30’)\n\n\n10:15\nRaster data & COGs (45’)\n\n\n11:00\nBreak (15’)\n\n\n11:15\nRaster data & COGs (75’)\n\n\n12:30\nLunch (60’)\n\n\n13:30\nTensor data & Zarr (75’)\n\n\n14:45\nBreak (15’)\n\n\n15:00\nVector data & Geoparquet (75’)\n\n\n16:15\nSTAC (30’)\n\n\n16:45\nWrap-up (15’)\n\n\n17:00\nDrinks"
   },
   {
-    "objectID": "slides.html#section-1",
-    "href": "slides.html#section-1",
+    "objectID": "slides.html#collaborative-document",
+    "href": "slides.html#collaborative-document",
     "title": "Creating and Publishing Cloud-Native Geospatial Data",
-    "section": "",
+    "section": "Collaborative Document",
     "text": "Collaborative Document\nnotes.cloudnes.org/training-2026-12-14"
+  },
+  {
+    "objectID": "slides.html#cloud-native-data-storage",
+    "href": "slides.html#cloud-native-data-storage",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Cloud-Native Data Storage",
+    "text": "Cloud-Native Data Storage"
+  },
+  {
+    "objectID": "slides.html#object-store",
+    "href": "slides.html#object-store",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "(Object store)",
+    "text": "(Object store)\n\n…\n…\n…"
   },
   {
     "objectID": "slides.html#infrastructure-for-today",
@@ -49,10 +63,94 @@
     "text": "Infrastructure for today\n\n\n\nObject store\n\n\nJupyterHub"
   },
   {
-    "objectID": "slides.html#cloud-native",
-    "href": "slides.html#cloud-native",
+    "objectID": "slides.html#cloud-optimized-geospatial-data-formats",
+    "href": "slides.html#cloud-optimized-geospatial-data-formats",
     "title": "Creating and Publishing Cloud-Native Geospatial Data",
-    "section": "Cloud-native",
-    "text": "Cloud-native\n\nMore than just “put it in a bucket”.\nFormats designed for local filesystems often perform poorly in the cloud.\nKey difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.\nBut also cloud-optimized formats can perform poorly if not well configured!"
+    "section": "Cloud-Optimized Geospatial Data Formats",
+    "text": "Cloud-Optimized Geospatial Data Formats"
+  },
+  {
+    "objectID": "slides.html#data-storage-is-a-key-component-of-geocomputing",
+    "href": "slides.html#data-storage-is-a-key-component-of-geocomputing",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Data storage is a key component of geocomputing",
+    "text": "Data storage is a key component of geocomputing\n\nEfficiency of a geocomputing task largely depends on the ability to effectively store, retrieve, and process spatial data.\nThe chosen data format to store data can significantly influence the ease of data manipulation, the efficiency of spatial queries, and the compatibility of data with various software systems.\nYou can make informed decisions about the most suitable data storage strategy for your work by understanding the available formats."
+  },
+  {
+    "objectID": "slides.html#cloud-native-is-more-than-just-put-it-in-a-bucket",
+    "href": "slides.html#cloud-native-is-more-than-just-put-it-in-a-bucket",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Cloud-native is more than just “put it in a bucket”",
+    "text": "Cloud-native is more than just “put it in a bucket”\n\nThe cloud infrastructure provides several capabilities that can dramatically improve access and use of geospatial data.\nHowever, in many cases, data may need to be reorganized and/or reformatted to support cloud-native analysis and access patterns.\nKey difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.\nImportant criteria for cloud-native processing are to support:\n\nFine-grained access\nEfficient compression and encoding\nData integrity\nSelf-describability"
+  },
+  {
+    "objectID": "slides.html#enabling-access-to-only-the-data-needed",
+    "href": "slides.html#enabling-access-to-only-the-data-needed",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Enabling access to only the data needed",
+    "text": "Enabling access to only the data needed\n\nTraditional geospatial formats often require reading large portions of a file, even when only a small subset of the data is needed.\nCloud-optimized formats organize data into smaller, independently accessible units (e.g., tiles, chunks, or individual records).\nThis enables:\n\nReading only the relevant spatial and temporal subsets.\nEfficient access to data stored in remote object storage.\nParallel processing of independent data chunks.\nReduced data transfer, network traffic, and processing costs."
+  },
+  {
+    "objectID": "slides.html#minimizing-storage-requirements",
+    "href": "slides.html#minimizing-storage-requirements",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Minimizing storage requirements",
+    "text": "Minimizing storage requirements\n\nEfficient encoding represents data in a compact form, avoiding unnecessary storage overhead.\nCompression reduces the number of bytes required to store and transfer data.\nAppropriate techniques can reduce network traffic, storage requirements, and data access times.\nHowever, decoding and decompression should also be computationally efficient to avoid introducing processing bottlenecks.\nA balance is needed between compression ratio, data transfer speed, and computational overhead."
+  },
+  {
+    "objectID": "slides.html#example-encoding-methods",
+    "href": "slides.html#example-encoding-methods",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Example encoding methods",
+    "text": "Example encoding methods\n\n\n\n\n\n\n\n\nMethod\nHow it works\nExample\n\n\n\n\nInteger encoding\nRepresents values as integers instead of floating-point numbers\nTemperature stored as integer hundredths of a degree, e.g. 23.45°C → 2345\n\n\nDelta encoding\nStores differences between consecutive values rather than the absolute values\n100, 101, 102 becomes 100, +1, +1\n\n\nDictionary encoding\nStores unique values once and references them using identifiers\nLand-cover classes\n\n\nRun-length encoding\nRepresents consecutive repeated values as a value and count\n0, 0, 0, 0 becomes (0, 4)\n\n\nBit packing\nUses only the number of bits necessary to represent values\nLand-cover classes represented using 4 bits instead of 32"
+  },
+  {
+    "objectID": "slides.html#example-compression-methods",
+    "href": "slides.html#example-compression-methods",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Example compression methods",
+    "text": "Example compression methods\n\n\n\n\n\n\n\n\n\nMethod\nType\nMain characteristics\nTypical application\n\n\n\n\nDEFLATE\nLossless\nGeneral-purpose compression. Good compression ratio, widely supported, but can be relatively slow.\nGeneral-purpose raster data, including scientific data.\n\n\nLZW\nLossless\nGeneral-purpose compression. Good compatibility, relatively fast decompression, but compression ratios can be modest.\nGeneral-purpose raster data; categorical maps.\n\n\nLZMA\nLossless\nOften achieves high compression ratios, but compression and decompression can be relatively slow.\nArchival storage where minimizing file size is important.\n\n\nZSTD\nLossless\nModern compression algorithm offering a good balance between compression ratio and speed, often faster and more compact.\nScientific raster data and large cloud-hosted datasets.\n\n\nJPEG\nLossy\nAchieves high compression by discarding information that is less visually important. Can introduce artefacts.\nRGB satellite and aerial imagery.\n\n\nWEBP\nLossy or lossless\nImage-oriented compression. Often achieves smaller files than JPEG at comparable visual quality. Lossless mode is also available.\nRGB imagery and visual web mapping.\n\n\nLERC\nLossy or lossless\nSpecifically designed for numerical raster data. Allows a maximum acceptable error to be specified.\nElevation models, temperature, precipitation and numerical rasters."
+  },
+  {
+    "objectID": "slides.html#preserving-data-consistency-and-reliability",
+    "href": "slides.html#preserving-data-consistency-and-reliability",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Preserving data consistency and reliability",
+    "text": "Preserving data consistency and reliability\n\nData integrity is particularly important when processing large datasets in parallel or accessing data over networks.\nIt ensures that the stored data remain complete, consistent, and reliable during storage, transfer, and processing.\nImportant capabilities include:\n\nChecksums or hashes to detect corrupted or altered data.\nMetadata describing data structure, dimensions, and encoding.\nWell-defined specifications to ensure consistent interpretation across software implementations.\nReliable mechanisms for updating and managing data."
+  },
+  {
+    "objectID": "slides.html#describing-the-structure-and-meaning",
+    "href": "slides.html#describing-the-structure-and-meaning",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Describing the structure and meaning",
+    "text": "Describing the structure and meaning\n\nData should carry sufficient metadata to be interpreted without relying on external documentation or manually maintained descriptions.\nSelf-describing formats make it possible for software to understand how data are organized and encoded, facilitating automated discovery, interoperability, and reproducible processing.\nImportant information includes:\n\nData types, dimensions, and variable names.\nCoordinate reference systems and spatial information.\nTemporal information, including time coordinates and calendars.\nUnits of measurement and descriptive attributes.\nRelationships between variables and data structures."
+  },
+  {
+    "objectID": "slides.html#anatomy-of-a-data-format-csv",
+    "href": "slides.html#anatomy-of-a-data-format-csv",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Anatomy of a data format: CSV",
+    "text": "Anatomy of a data format: CSV\nid,name,amount,city,lon,lat\n1,Kevin,2.1,Rapperswil,8.8249,47.2274\n2,Eva,2.2,Zürich,8.5435,47.3768\n3,“Jimmy,Muff”,2.3,,7.4397,46.9487\n.\n.\n.\n10000001,Jane,2.1,Amsterdam,4.8897,52.3740"
+  },
+  {
+    "objectID": "slides.html#anatomy-of-a-data-format-cloud-optimized-geotiff-cog",
+    "href": "slides.html#anatomy-of-a-data-format-cloud-optimized-geotiff-cog",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Anatomy of a data format: Cloud-Optimized GeoTIFF (COG)",
+    "text": "Anatomy of a data format: Cloud-Optimized GeoTIFF (COG)\n\n\nImage source: https://guide.cloudnativegeo.org/cloud-optimized-geotiffs/intro.html"
+  },
+  {
+    "objectID": "slides.html#cloud-optimized-geospatial-formats-guide",
+    "href": "slides.html#cloud-optimized-geospatial-formats-guide",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Cloud-Optimized Geospatial Formats Guide",
+    "text": "Cloud-Optimized Geospatial Formats Guide\nhttps://guide.cloudnativegeo.org/"
+  },
+  {
+    "objectID": "slides.html#cloud-optimized-formats-may-perform-poorly-if-not-well-configured",
+    "href": "slides.html#cloud-optimized-formats-may-perform-poorly-if-not-well-configured",
+    "title": "Creating and Publishing Cloud-Native Geospatial Data",
+    "section": "Cloud-optimized formats may perform poorly if not well configured!",
+    "text": "Cloud-optimized formats may perform poorly if not well configured!"
   }
 ]

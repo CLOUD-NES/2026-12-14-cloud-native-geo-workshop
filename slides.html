@@ -270,11 +270,21 @@ Serkan Girgin <a href="https://orcid.org/0000-0002-0156-185X" class="quarto-titl
 </tbody>
 </table>
 </section>
-<section id="section-1" class="slide level2 center centered">
-<h2></h2>
-<p>Collaborative Document</p>
+<section id="collaborative-document" class="slide level2 center centered">
+<h2>Collaborative Document</h2>
 <p><a href="https://notes.cloudnes.org/training-2026-12-14" data-preview-link="false" style="font-size: 1.5em;">notes.cloudnes.org/training-2026-12-14</a></p>
 <p><img data-src="fig/qr-code.png" height="200"></p>
+</section>
+<section id="cloud-native-data-storage" class="slide level2 center centered">
+<h2>Cloud-Native Data Storage</h2>
+</section>
+<section id="object-store" class="slide level2">
+<h2>(Object store)</h2>
+<ul>
+<li>…</li>
+<li>…</li>
+<li>…</li>
+</ul>
 </section>
 <section id="infrastructure-for-today" class="slide level2">
 <h2>Infrastructure for today</h2>
@@ -287,14 +297,216 @@ Serkan Girgin <a href="https://orcid.org/0000-0002-0156-185X" class="quarto-titl
 <p>JupyterHub</p>
 </div></div>
 </section>
-<section id="cloud-native" class="slide level2">
-<h2>Cloud-native</h2>
+<section id="cloud-optimized-geospatial-data-formats" class="slide level2 center centered">
+<h2>Cloud-Optimized Geospatial Data Formats</h2>
+</section>
+<section id="data-storage-is-a-key-component-of-geocomputing" class="slide level2">
+<h2>Data storage is a key component of geocomputing</h2>
 <ul>
-<li>More than just “put it in a bucket”.</li>
-<li>Formats designed for local filesystems often perform poorly in the cloud.</li>
-<li>Key difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.</li>
-<li>But also cloud-optimized formats can perform poorly if not well configured!</li>
+<li><strong>Efficiency</strong> of a geocomputing task largely depends on the ability to <em>effectively store, retrieve, and process spatial data</em>.</li>
+<li>The chosen data format to store data <strong>can significantly influence</strong> the ease of <em>data manipulation</em>, the efficiency of <em>spatial queries</em>, and the <em>compatibility</em> of data with various software systems.</li>
+<li>You can <strong>make informed decisions</strong> about the most suitable <em>data storage strategy</em> for your work by understanding the available formats.</li>
 </ul>
+</section>
+<section id="cloud-native-is-more-than-just-put-it-in-a-bucket" class="slide level2">
+<h2>Cloud-native is more than just “put it in a bucket”</h2>
+<ul>
+<li>The <strong>cloud infrastructure</strong> provides several capabilities that <em>can dramatically improve access and use</em> of geospatial data.</li>
+<li>However, in many cases, <strong>data may need to be reorganized and/or reformatted</strong> to support cloud-native analysis and access patterns.</li>
+<li>Key difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.</li>
+<li>Important criteria for <strong>cloud-native processing</strong> are to support:
+<ul>
+<li>Fine-grained access</li>
+<li>Efficient compression and encoding</li>
+<li>Data integrity</li>
+<li>Self-describability</li>
+</ul></li>
+</ul>
+</section>
+<section id="enabling-access-to-only-the-data-needed" class="slide level2">
+<h2>Enabling access to only the data needed</h2>
+<ul>
+<li>Traditional geospatial formats often <strong>require reading large portions</strong> of a file, even when only a small subset of the data is needed.</li>
+<li>Cloud-optimized formats <strong>organize data into smaller, independently accessible units</strong> (e.g., tiles, chunks, or individual records).</li>
+<li>This enables:
+<ul>
+<li>Reading only the <strong>relevant spatial and temporal subsets</strong>.</li>
+<li><strong>Efficient access</strong> to data stored in remote object storage.</li>
+<li><strong>Parallel processing</strong> of independent data chunks.</li>
+<li><strong>Reduced data transfer</strong>, network traffic, and processing costs.</li>
+</ul></li>
+</ul>
+</section>
+<section id="minimizing-storage-requirements" class="slide level2">
+<h2>Minimizing storage requirements</h2>
+<ul>
+<li>Efficient <strong>encoding</strong> represents data in a compact form, avoiding unnecessary storage overhead.</li>
+<li><strong>Compression</strong> reduces the number of bytes required to store and transfer data.</li>
+<li>Appropriate techniques can <em>reduce network traffic, storage requirements, and data access times</em>.</li>
+<li>However, decoding and decompression should also be <strong>computationally efficient</strong> to avoid introducing processing bottlenecks.</li>
+<li>A <strong>balance is needed</strong> between compression ratio, data transfer speed, and computational overhead.</li>
+</ul>
+</section>
+<section id="example-encoding-methods" class="slide level2">
+<h2>Example encoding methods</h2>
+<table class="table-sm small caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 45%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>How it works</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Integer encoding</td>
+<td>Represents values as integers instead of floating-point numbers</td>
+<td>Temperature stored as integer hundredths of a degree, e.g.&nbsp;23.45°C → 2345</td>
+</tr>
+<tr class="even">
+<td>Delta encoding</td>
+<td>Stores differences between consecutive values rather than the absolute values</td>
+<td>100, 101, 102 becomes 100, +1, +1</td>
+</tr>
+<tr class="odd">
+<td>Dictionary encoding</td>
+<td>Stores unique values once and references them using identifiers</td>
+<td>Land-cover classes</td>
+</tr>
+<tr class="even">
+<td>Run-length encoding</td>
+<td>Represents consecutive repeated values as a value and count</td>
+<td>0, 0, 0, 0 becomes (0, 4)</td>
+</tr>
+<tr class="odd">
+<td>Bit packing</td>
+<td>Uses only the number of bits necessary to represent values</td>
+<td>Land-cover classes represented using 4 bits instead of 32</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-compression-methods" class="slide level2">
+<h2>Example compression methods</h2>
+<table class="table-sm small caption-top">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 58%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Type</th>
+<th>Main characteristics</th>
+<th>Typical application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DEFLATE</td>
+<td>Lossless</td>
+<td>General-purpose compression. Good compression ratio, widely supported, but can be relatively slow.</td>
+<td>General-purpose raster data, including scientific data.</td>
+</tr>
+<tr class="even">
+<td>LZW</td>
+<td>Lossless</td>
+<td>General-purpose compression. Good compatibility, relatively fast decompression, but compression ratios can be modest.</td>
+<td>General-purpose raster data; categorical maps.</td>
+</tr>
+<tr class="odd">
+<td>LZMA</td>
+<td>Lossless</td>
+<td>Often achieves high compression ratios, but compression and decompression can be relatively slow.</td>
+<td>Archival storage where minimizing file size is important.</td>
+</tr>
+<tr class="even">
+<td>ZSTD</td>
+<td>Lossless</td>
+<td>Modern compression algorithm offering a good balance between compression ratio and speed, often faster and more compact.</td>
+<td>Scientific raster data and large cloud-hosted datasets.</td>
+</tr>
+<tr class="odd">
+<td>JPEG</td>
+<td>Lossy</td>
+<td>Achieves high compression by discarding information that is less visually important. Can introduce artefacts.</td>
+<td>RGB satellite and aerial imagery.</td>
+</tr>
+<tr class="even">
+<td>WEBP</td>
+<td>Lossy or lossless</td>
+<td>Image-oriented compression. Often achieves smaller files than JPEG at comparable visual quality. Lossless mode is also available.</td>
+<td>RGB imagery and visual web mapping.</td>
+</tr>
+<tr class="odd">
+<td>LERC</td>
+<td>Lossy or lossless</td>
+<td>Specifically designed for numerical raster data. Allows a maximum acceptable error to be specified.</td>
+<td>Elevation models, temperature, precipitation and numerical rasters.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="preserving-data-consistency-and-reliability" class="slide level2">
+<h2>Preserving data consistency and reliability</h2>
+<ul>
+<li>Data integrity is particularly important when <strong>processing large datasets in parallel</strong> or <strong>accessing data over networks</strong>.</li>
+<li>It ensures that the stored <strong>data remain complete, consistent, and reliable</strong> during storage, transfer, and processing.</li>
+<li>Important capabilities include:
+<ul>
+<li><strong>Checksums or hashes</strong> to detect corrupted or altered data.</li>
+<li><strong>Metadata</strong> describing data structure, dimensions, and encoding.</li>
+<li><strong>Well-defined specifications</strong> to ensure consistent interpretation across software implementations.</li>
+<li>Reliable <strong>mechanisms for updating and managing</strong> data.</li>
+</ul></li>
+</ul>
+</section>
+<section id="describing-the-structure-and-meaning" class="slide level2">
+<h2>Describing the structure and meaning</h2>
+<ul>
+<li>Data should carry <strong>sufficient metadata to be interpreted without relying on external documentation</strong> or manually maintained descriptions.</li>
+<li><strong>Self-describing formats</strong> make it possible for software to understand how data are organized and encoded, facilitating automated discovery, interoperability, and reproducible processing.</li>
+<li>Important information includes:
+<ul>
+<li>Data types, dimensions, and variable names.</li>
+<li>Coordinate reference systems and spatial information.</li>
+<li>Temporal information, including time coordinates and calendars.</li>
+<li>Units of measurement and descriptive attributes.</li>
+<li>Relationships between variables and data structures.</li>
+</ul></li>
+</ul>
+</section>
+<section id="anatomy-of-a-data-format-csv" class="slide level2">
+<h2>Anatomy of a data format: CSV</h2>
+<p>id,name,amount,city,lon,lat<br>
+1,Kevin,2.1,Rapperswil,8.8249,47.2274<br>
+2,Eva,2.2,Zürich,8.5435,47.3768<br>
+3,“Jimmy,Muff”,2.3,,7.4397,46.9487<br>
+.<br>
+.<br>
+.<br>
+10000001,Jane,2.1,Amsterdam,4.8897,52.3740</p>
+</section>
+<section id="anatomy-of-a-data-format-cloud-optimized-geotiff-cog" class="slide level2">
+<h2>Anatomy of a data format: Cloud-Optimized GeoTIFF (COG)</h2>
+
+<img data-src="fig/cog-diagram.png" class="r-stretch"><div class="footer" style="max-width: 80%; left: 0; right: 0;">
+<p>Image source: <a href="">https://guide.cloudnativegeo.org/cloud-optimized-geotiffs/intro.html</a></p>
+</div>
+</section>
+<section id="cloud-optimized-geospatial-formats-guide" class="slide level2 center centered">
+<h2>Cloud-Optimized Geospatial Formats Guide</h2>
+<p><a href="https://guide.cloudnativegeo.org/" data-preview-link="false">https://guide.cloudnativegeo.org/</a></p>
+</section>
+<section id="cloud-optimized-formats-may-perform-poorly-if-not-well-configured" class="slide level2 center centered">
+<h2>Cloud-optimized formats may perform poorly if not well configured!</h2>
 
 
 </section>
