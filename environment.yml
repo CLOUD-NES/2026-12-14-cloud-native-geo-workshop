@@ -16,6 +16,7 @@ dependencies:
   - numpy
   - obstore
   - pandas
+  - pyarrow
   - pystac
   - rasterio
   - s5cmd
