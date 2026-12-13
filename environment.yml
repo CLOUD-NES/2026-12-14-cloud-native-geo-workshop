@@ -3,6 +3,9 @@ channels:
   - conda-forge
 dependencies:
   - python=3.13
+  # Must match the mamba version in the base image (see Dockerfile): if mamba
+  # updates itself while building the image, its pip step fails
+  - mamba=2.8.1
   - dask
   - duckdb<1.6,>=1.5.6
   - jupyter-server-proxy
