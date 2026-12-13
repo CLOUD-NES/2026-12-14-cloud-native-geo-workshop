@@ -33,4 +33,4 @@ dependencies:
   - zarr
   - pip
   - pip:
-    - "cloudgeometer @ https://github.com/CLOUD-NES/cloudgeometer.git"
+    - "cloudgeometer @ git+https://github.com/CLOUD-NES/cloudgeometer.git"
