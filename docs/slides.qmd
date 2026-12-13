@@ -88,20 +88,6 @@ We will try to answer:
 | 16:45 | Wrap-up (15')                   | 
 | 17:00 | **Drinks**                      |
 
-## Collaborative Document {.center .centered}
-
-[notes.cloudnes.org/training-2026-12-14](https://notes.cloudnes.org/training-2026-12-14){preview-link="false" style="font-size: 1.5em;"}
-
-![](fig/qr-code.png){height=200}
-
-## Cloud-Native Data Storage {.center .centered}
-
-## (Object store)
-
-- ...
-- ...
-- ...
-
 ## Infrastructure for today
 
 :::: {.columns .centered}
@@ -118,6 +104,12 @@ Object store
 JupyterHub
 :::
 ::::
+
+## Collaborative Document {.center .centered}
+
+[notes.cloudnes.org/training-2026-12-14](https://notes.cloudnes.org/training-2026-12-14){preview-link="false" style="font-size: 1.5em;"}
+
+![](fig/qr-code.png){height=200}
 
 ## Cloud-Optimized Geospatial Data Formats {.center .centered}
 
