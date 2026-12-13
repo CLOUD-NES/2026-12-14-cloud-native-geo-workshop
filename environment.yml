@@ -9,12 +9,14 @@ dependencies:
   - fsspec
   - geoparquet-io
   - gdal
+  - libgdal-arrow-parquet
   - matplotlib
   - nbgitpuller
   - netcdf4
   - numpy
   - obstore
   - pandas
+  - pyarrow
   - pystac
   - rasterio
   - s5cmd
