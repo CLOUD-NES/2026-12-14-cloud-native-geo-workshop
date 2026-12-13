@@ -1,0 +1,107 @@
+import os
+import statistics
+import typing
+
+import netCDF4
+import rasterio
+from cloudgeometer import Benchmark
+
+# S3 endpoint of our object store
+ENDPOINT_URL = os.getenv("S3_ENDPOINT_URL")
+
+# S3 bucket used in the workshop
+BUCKET = "cloud-native-workshop"
+BUCKET_URI = f"s3://{BUCKET}"
+
+# Set prefix where the current user can write to
+USER_NAME = os.getenv("JUPYTERHUB_USER") or os.getenv("USER")
+USER_PREFIX_URI = f"{BUCKET_URI}/users/{USER_NAME}"
+
+
+def https_url(urlpath: str) -> str:
+    """Convert s3://bucket/key to the public (path-style) HTTPS URL."""
+    return f"{ENDPOINT_URL}/{urlpath.removeprefix('s3://')}"
+
+
+def gdal_env(**kwargs) -> rasterio.Env:
+    """GDAL environment to read from/write to the object store."""
+    return rasterio.Env(
+        AWS_S3_ENDPOINT=ENDPOINT_URL,
+        AWS_VIRTUAL_HOSTING=False,
+        **kwargs,
+    )
+
+
+def vsis3(urlpath: str) -> str:
+    """Convert s3://bucket/key to the GDAL virtual file system path /vsis3/bucket/key."""
+    return f"/vsis3/{urlpath.removeprefix('s3://')}"
+
+
+def print_raster_info(urlpath: str) -> None:
+    """Print raster information for a file."""
+    urlpath = urlpath if urlpath.startswith("s3://") else f"s3://{urlpath}"
+    with gdal_env(), rasterio.open(urlpath) as src:
+        print("URL:         ", src.name)
+        print("Driver:      ", src.driver)
+        print("Size:        ", src.width, "x", src.height, ", Bands:", src.count)
+        print("CRS:         ", src.crs)
+        print("Bounds:      ", src.bounds)
+        print("Resolution:  ", src.res)
+        print("Dtypes:      ", src.dtypes)
+        print("Nodata:      ", src.nodata)
+        print("Block shapes:", src.block_shapes)
+        print("Tiled:       ", src.profile.get("tiled", False))
+        print("Compression: ", src.compression.name.upper() if src.compression else None)
+        print("Layout:      ", src.tags(ns="IMAGE_STRUCTURE").get("LAYOUT"))
+        print("Bands:       ")
+        for i in range(src.count):
+            print(f" * Band {i + 1}: description={src.descriptions[i]}, overviews={src.overviews(i + 1)}")
+
+
+def print_netcdf_info(urlpath: str) -> None:
+    """Print structure information for a NetCDF file."""
+    urlpath = urlpath if urlpath.startswith("https://") else https_url(urlpath)
+    with netCDF4.Dataset(f"{urlpath}#mode=bytes", mode="r") as ds:  # force byte-range HTTP reads
+        print("URL:         ", urlpath)
+        print("Format:      ", ds.data_model)
+        print("Dimensions:  ", {name: len(dim) for name, dim in ds.dimensions.items()})
+        print("Variables:   ")
+        for name, var in ds.variables.items():
+            print(
+                f" * {name}: dtype={var.dtype}, dims={var.dimensions}, shape={var.shape}, "
+                f"chunking={var.chunking()}, filters={var.filters()}"
+            )
+
+
+def bench(
+    dataset: str,
+    variant: str,
+    pattern: str,
+    href: str,
+    reader: typing.Callable,
+    params: dict | None = None,
+    num_runs: int = 3,
+) -> dict:
+    """Run a benchmark for a reader function, and return summary statistics."""
+    benchmark = Benchmark(
+        href,
+        reader,
+        params,
+        num_runs=num_runs,
+        log_requests=True
+    )
+    result = benchmark.run()
+    ok = [run for run in result.runs if run.success]
+    if not ok:
+        raise RuntimeError(
+            f"FAILED: {dataset}/{variant}/{pattern}: {result.runs[0].error}"
+        )
+    return {
+        "user": USER_PREFIX_URI.rsplit("/", 1)[-1],
+        "dataset": dataset,
+        "variant": variant,
+        "pattern": pattern,
+        "time_s": statistics.median(run.time for run in ok),
+        "requests": len(ok[0].request_logs),
+        "size_MB": ok[0].request_logs.total_bytes / 1e6,
+    }
