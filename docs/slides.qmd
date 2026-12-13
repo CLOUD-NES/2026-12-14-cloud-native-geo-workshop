@@ -88,13 +88,19 @@ We will try to answer:
 | 16:45 | Wrap-up (15')                   | 
 | 17:00 | **Drinks**                      |
 
-## {.center .centered}
-
-Collaborative Document
+## Collaborative Document {.center .centered}
 
 [notes.cloudnes.org/training-2026-12-14](https://notes.cloudnes.org/training-2026-12-14){preview-link="false" style="font-size: 1.5em;"}
 
 ![](fig/qr-code.png){height=200}
+
+## Cloud-Native Data Storage {.center .centered}
+
+## (Object store)
+
+- ...
+- ...
+- ...
 
 ## Infrastructure for today
 
@@ -113,9 +119,110 @@ JupyterHub
 :::
 ::::
 
-## Cloud-native
+## Cloud-Optimized Geospatial Data Formats {.center .centered}
 
-- More than just "put it in a bucket".
-- Formats designed for local filesystems often perform poorly in the cloud.
+
+## Data storage is a key component of geocomputing
+
+- **Efficiency** of a geocomputing task largely depends on the ability to *effectively store, retrieve, and process spatial data*.
+- The chosen data format to store data **can significantly influence** the ease of *data manipulation*, the efficiency of *spatial queries*, and the *compatibility* of data with various software systems.
+- You can **make informed decisions** about the most suitable *data storage strategy* for your work by understanding the available formats.  
+
+## Cloud-native is more than just "put it in a bucket"
+
+- The **cloud infrastructure** provides several capabilities that *can dramatically improve access and use* of geospatial data.
+- However, in many cases, **data may need to be reorganized and/or reformatted** to support cloud-native analysis and access patterns.
 - Key difference: data is accessed via HTTP range requests → latency, not throughput, is often the bottleneck.
-- But also cloud-optimized formats can perform poorly if not well configured!
+- Important criteria for **cloud-native processing** are to support:
+  - Fine-grained access
+  - Efficient compression and encoding
+  - Data integrity
+  - Self-describability
+
+## Enabling access to only the data needed
+
+- Traditional geospatial formats often **require reading large portions** of a file, even when only a small subset of the data is needed.
+- Cloud-optimized formats **organize data into smaller, independently accessible units** (e.g., tiles, chunks, or individual records).
+- This enables:
+  - Reading only the **relevant spatial and temporal subsets**.
+  - **Efficient access** to data stored in remote object storage.
+  - **Parallel processing** of independent data chunks.
+  - **Reduced data transfer**, network traffic, and processing costs.
+
+## Minimizing storage requirements
+
+- Efficient **encoding** represents data in a compact form, avoiding unnecessary storage overhead.
+- **Compression** reduces the number of bytes required to store and transfer data.
+- Appropriate techniques can *reduce network traffic, storage requirements, and data access times*.
+- However, decoding and decompression should also be **computationally efficient** to avoid introducing processing bottlenecks.
+- A **balance is needed** between compression ratio, data transfer speed, and computational overhead.
+
+## Example encoding methods
+
+| Method                | How it works                                                                  | Example                                                                   |
+| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Integer encoding      | Represents values as integers instead of floating-point numbers               | Temperature stored as integer hundredths of a degree, e.g. 23.45°C → 2345 |
+| Delta encoding        | Stores differences between consecutive values rather than the absolute values | 100, 101, 102 becomes 100, +1, +1                                         |
+| Dictionary encoding   | Stores unique values once and references them using identifiers               | Land-cover classes                                                        |
+| Run-length encoding   | Represents consecutive repeated values as a value and count                   | 0, 0, 0, 0 becomes (0, 4)                                                 |
+| Bit packing           | Uses only the number of bits necessary to represent values                    | Land-cover classes represented using 4 bits instead of 32                 |
+: {.sm}
+
+## Example compression methods
+
+| Method  | Type              | Main characteristics                                                                                                              | Typical application                                                 |
+| ------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| DEFLATE | Lossless          | General-purpose compression. Good compression ratio, widely supported, but can be relatively slow.                                | General-purpose raster data, including scientific data.             |
+| LZW     | Lossless          | General-purpose compression. Good compatibility, relatively fast decompression, but compression ratios can be modest.             | General-purpose raster data; categorical maps.                      |
+| LZMA    | Lossless          | Often achieves high compression ratios, but compression and decompression can be relatively slow.                                 | Archival storage where minimizing file size is important.           |
+| ZSTD    | Lossless          | Modern compression algorithm offering a good balance between compression ratio and speed, often faster and more compact.          | Scientific raster data and large cloud-hosted datasets.             |
+| JPEG    | Lossy             | Achieves high compression by discarding information that is less visually important. Can introduce artefacts.                     | RGB satellite and aerial imagery.                                   |
+| WEBP    | Lossy or lossless | Image-oriented compression. Often achieves smaller files than JPEG at comparable visual quality. Lossless mode is also available. | RGB imagery and visual web mapping.                                 |
+| LERC    | Lossy or lossless | Specifically designed for numerical raster data. Allows a maximum acceptable error to be specified.                               | Elevation models, temperature, precipitation and numerical rasters. |
+: {.sm}
+
+## Preserving data consistency and reliability
+
+- Data integrity is particularly important when **processing large datasets in parallel** or **accessing data over networks**.
+- It ensures that the stored **data remain complete, consistent, and reliable** during storage, transfer, and processing.
+- Important capabilities include:
+  - **Checksums or hashes** to detect corrupted or altered data.
+  - **Metadata** describing data structure, dimensions, and encoding.
+  - **Well-defined specifications** to ensure consistent interpretation across software implementations.
+  - Reliable **mechanisms for updating and managing** data.
+
+## Describing the structure and meaning
+
+- Data should carry **sufficient metadata to be interpreted without relying on external documentation** or manually maintained descriptions.
+- **Self-describing formats** make it possible for software to understand how data are organized and encoded, facilitating automated discovery, interoperability, and reproducible processing.
+- Important information includes:
+  - Data types, dimensions, and variable names.
+  - Coordinate reference systems and spatial information.
+  - Temporal information, including time coordinates and calendars.
+  - Units of measurement and descriptive attributes.
+  - Relationships between variables and data structures.
+
+## Anatomy of a data format: CSV
+
+id,name,amount,city,lon,lat  
+1,Kevin,2.1,Rapperswil,8.8249,47.2274  
+2,Eva,2.2,Zürich,8.5435,47.3768  
+3,"Jimmy,Muff",2.3,,7.4397,46.9487  
+.  
+.  
+.  
+10000001,Jane,2.1,Amsterdam,4.8897,52.3740
+
+## Anatomy of a data format: Cloud-Optimized GeoTIFF (COG)
+
+![](fig/cog-diagram.png)
+
+::: {.footer style="max-width: 80%; left: 0; right: 0;"}
+Image source: [https://guide.cloudnativegeo.org/cloud-optimized-geotiffs/intro.html]()
+:::
+
+## Cloud-Optimized Geospatial Formats Guide {.center .centered}
+
+[https://guide.cloudnativegeo.org/](https://guide.cloudnativegeo.org/){preview-link="false"}
+
+## Cloud-optimized formats may perform poorly if not well configured! {.center .centered}
