@@ -15,6 +15,7 @@ dependencies:
   - pandas
   - pystac
   - rasterio
+  - s5cmd
   - scipy
   - virtualizarr
   - xarray
