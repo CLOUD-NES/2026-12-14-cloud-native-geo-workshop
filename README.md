@@ -12,7 +12,7 @@ At the end of each episode, learners should be able to:
 
 | Episode | Learning objectives |
 |---|---|
-| [01 - Object store](./notebooks/01-object-store.ipynb) | <ul><li>Describe how object storage differs from a file system</li><li>>Write, list, read and delete objects in an S3 bucket from Python</li></ul> |
+| [01 - Object store](./notebooks/01-object-store.ipynb) | <ul><li>Describe how object storage differs from a file system</li><li>Write, list, read and delete objects in an S3 bucket from Python</li></ul> |
 | [02 - Raster data: COG](./notebooks/02-raster-cog.ipynb) | <ul><li>Describe how block size, compression and overviews affect the size of a COG and the access to its data</li><li>Interpret the time, number of requests and bytes transferred when accessing different versions of a COG</li></ul> |
 | [03 - Tensor data: Zarr](./notebooks/03-tensor-zarr.ipynb) | <ul><li>Predict how the chunk layout affects the number of requests for a given access pattern</li><li>Explain how a virtual Zarr store can reference existing NetCDF files</li></ul> |
 | 04 - Vector data: GeoParquet | |
