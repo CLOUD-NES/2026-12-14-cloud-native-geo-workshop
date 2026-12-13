@@ -15,7 +15,6 @@ dependencies:
   - pandas
   - pystac
   - rasterio
-  - rustac
   - scipy
   - virtualizarr
   - xarray
@@ -33,4 +32,4 @@ dependencies:
   - zarr
   - pip
   - pip:
-    - cloudgeometer
+    - "cloudgeometer @ https://github.com/CLOUD-NES/cloudgeometer.git"
