@@ -32,7 +32,7 @@
     "href": "slides.html#agenda",
     "title": "Creating and Publishing Cloud-Native Geospatial Data",
     "section": "Agenda",
-    "text": "Agenda\n\n\n\nTime\nBlock\n\n\n\n\n09:30\nWelcome and icebreaker (15’)\n\n\n09:45\nWorking with object store (30’)\n\n\n10:15\nRaster data & COGs (45’)\n\n\n11:00\nBreak (15’)\n\n\n11:15\nRaster data & COGs (75’)\n\n\n12:30\nLunch (60’)\n\n\n13:30\nTensor data & Zarr (75’)\n\n\n14:45\nBreak (15’)\n\n\n15:00\nVector data & Geoparquet (75’)\n\n\n16:15\nSTAC (30’)\n\n\n16:45\nWrap-up (15’)\n\n\n17:00\nDrinks"
+    "text": "Agenda\n\n\n\nTime\nBlock\n\n\n\n\n09:30\nWelcome and icebreaker (15’)\n\n\n09:45\nWorking with object store (30’)\n\n\n10:15\nCloud-optimized data formats (45’)\n\n\n11:00\nBreak (15’)\n\n\n11:15\nRaster data & COGs (75’)\n\n\n12:30\nLunch (60’)\n\n\n13:30\nTensor data & Zarr (75’)\n\n\n14:45\nBreak (15’)\n\n\n15:00\nVector data & Geoparquet (75’)\n\n\n16:15\nSTAC (30’)\n\n\n16:45\nWrap-up (15’)\n\n\n17:00\nDrinks"
   },
   {
     "objectID": "slides.html#infrastructure-for-today",
