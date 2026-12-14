@@ -73,20 +73,20 @@ We will try to answer:
 
 ## Agenda
 
-| Time  | Block                           |
-|-------|---------------------------------|
-| 09:30 | Welcome and icebreaker (15')    |
-| 09:45 | Working with object store (30') | 
-| 10:15 | Raster data & COGs (45')        | 
-| 11:00 | **Break** (15')                 | 
-| 11:15 | Raster data & COGs (75')        | 
-| 12:30 | **Lunch** (60')                 | 
-| 13:30 | Tensor data & Zarr (75')        |
-| 14:45 | **Break** (15')                 |
-| 15:00 | Vector data & Geoparquet (75')  |
-| 16:15 | STAC (30')                      |
-| 16:45 | Wrap-up (15')                   | 
-| 17:00 | **Drinks**                      |
+| Time  | Block                              |
+|-------|------------------------------------|
+| 09:30 | Welcome and icebreaker (15')       |
+| 09:45 | Working with object store (30')    |
+| 10:15 | Cloud-optimized data formats (45') |
+| 11:00 | **Break** (15')                    |
+| 11:15 | Raster data & COGs (75')           |
+| 12:30 | **Lunch** (60')                    |
+| 13:30 | Tensor data & Zarr (75')           |
+| 14:45 | **Break** (15')                    |
+| 15:00 | Vector data & Geoparquet (75')     |
+| 16:15 | STAC (30')                         |
+| 16:45 | Wrap-up (15')                      |
+| 17:00 | **Drinks**                         |
 
 ## Infrastructure for today
 

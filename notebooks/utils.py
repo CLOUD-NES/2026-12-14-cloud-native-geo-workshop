@@ -3,6 +3,7 @@ import statistics
 import typing
 
 import netCDF4
+import numpy as np
 import rasterio
 from cloudgeometer import Benchmark
 
@@ -105,3 +106,16 @@ def bench(
         "requests": len(ok[0].request_logs),
         "size_MB": ok[0].request_logs.total_bytes / 1e6,
     }
+
+
+def print_unique_values(raster) -> None:
+    """Print unique values of a raster."""
+    unique_values, counts = np.unique(
+        raster,
+        return_counts=True
+    )
+
+    print(f"Number of unique values: {len(unique_values)}")
+
+    for value, count in zip(unique_values, counts):
+        print(f"Class {value}: {count:,} pixels") 
