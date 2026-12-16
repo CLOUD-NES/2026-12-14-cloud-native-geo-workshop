@@ -11,7 +11,7 @@ from cloudgeometer import Benchmark
 ENDPOINT_URL = os.getenv("S3_ENDPOINT_URL")
 
 # S3 bucket used in the workshop
-BUCKET = "cloud-native-workshop"
+BUCKET = "cng-forum-workshop"
 BUCKET_URI = f"s3://{BUCKET}"
 
 # Set prefix where the current user can write to
